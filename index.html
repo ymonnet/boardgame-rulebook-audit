@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Game Rulebook Ambiguity Audit | Pre-Print Errata Checklist</title>
+<meta name="description" content="A free pre-print checklist of the 5 rulebook failure modes that cause errata and table-arguments — plus a best-effort ambiguity audit for board game designers before the rules go to the printer.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ymonnet.github.io/boardgame-rulebook-audit/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Board Game Rulebook Ambiguity Audit — Pre-Print Errata Checklist">
+<meta property="og:description" content="Catch the rulebook ambiguities that cause errata and table-arguments — before your cards go to the printer. Free 5-failure-mode checklist for designers.">
+<meta property="og:url" content="https://ymonnet.github.io/boardgame-rulebook-audit/">
+<meta property="og:site_name" content="Rulebook Ambiguity Audit">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Board Game Rulebook Ambiguity Audit — Pre-Print Errata Checklist">
+<meta name="twitter:description" content="The 5 rulebook failure modes that cause errata — a free pre-print checklist for board game designers.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The 5 Rulebook Failure Modes That Cause Errata — A Pre-Print Checklist",
+      "description": "A practical pre-print checklist covering the five recurring rulebook defects — ambiguity, undefined edge cases, missing-case gaps, contradictions, and sequencing holes — that cause board game errata and table-arguments.",
+      "about": [
+        {"@type": "Thing", "name": "Board game rulebook ambiguity"},
+        {"@type": "Thing", "name": "Rulebook errata checklist"},
+        {"@type": "Thing", "name": "How to write clear board game rules"}
+      ],
+      "articleSection": "Game Design",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Service",
+      "name": "Pre-Print Rulebook Ambiguity Audit",
+      "serviceType": "Board game rulebook proofreading and ambiguity audit",
+      "description": "A best-effort, severity-rated audit of a board game rulebook draft that flags ambiguities, undefined edge cases, missing-case gaps, contradictions and sequencing holes before the rules go to print. Each finding includes the exact rule quote and a one-line suggested fix.",
+      "audience": {"@type": "Audience", "audienceType": "Board game designers and publishers"},
+      "offers": {
+        "@type": "Offer",
+        "price": "49",
+        "priceCurrency": "EUR",
+        "description": "First 3 designers free, then €49 per rulebook. Best-effort review, not a guarantee."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --ink:#1c1a17;
+  --muted:#5c574f;
+  --line:#e4ded3;
+  --bg:#faf7f1;
+  --card:#ffffff;
+  --accent:#9a3412;
+  --accent-soft:#fdeee4;
+  --hi:#b91c1c;
+  --hi-soft:#fdeaea;
+  --good:#15803d;
+  --good-soft:#eaf6ee;
+  --maxw:780px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.65;
+  font-size:18px;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+a:hover{text-decoration:none}
+h1,h2,h3{line-height:1.25;font-weight:700;letter-spacing:-0.01em}
+h1{font-size:2.1rem;margin:0 0 .4em}
+h2{font-size:1.5rem;margin:2.4em 0 .5em;padding-top:.3em}
+h3{font-size:1.15rem;margin:1.6em 0 .3em}
+p{margin:0 0 1em}
+hr{border:0;border-top:1px solid var(--line);margin:2.6em 0}
+
+/* Hero */
+header.hero{
+  background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+  border-bottom:1px solid var(--line);
+  padding:54px 0 40px;
+}
+.kicker{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  padding:5px 11px;border-radius:99px;margin-bottom:18px;
+}
+.lede{font-size:1.22rem;color:var(--muted);margin:.2em 0 1.4em;max-width:46ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-block;font-weight:600;font-size:1rem;text-decoration:none;
+  padding:12px 20px;border-radius:10px;border:1px solid transparent;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#7c2d12}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Checklist cards */
+.mode{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:22px 22px 8px;margin:18px 0;
+}
+.mode .tag{
+  display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:2px;
+}
+.mode h3{margin-top:.1em}
+.example{
+  background:var(--bg);border-left:3px solid var(--line);
+  padding:12px 16px;border-radius:0 8px 8px 0;margin:.4em 0 1em;font-size:.97rem;
+}
+.example b{color:var(--ink)}
+.check{
+  background:var(--good-soft);border:1px solid #cfe6d6;border-radius:8px;
+  padding:11px 14px;margin:0 0 14px;font-size:.95rem;
+}
+.check b{color:var(--good)}
+.quote{font-style:italic;color:var(--muted)}
+
+/* callout */
+.callout{
+  background:var(--accent-soft);border:1px solid #f3d6c4;border-radius:14px;
+  padding:18px 22px;margin:22px 0;
+}
+.callout p:last-child{margin-bottom:0}
+
+/* Proof */
+.findings{list-style:none;padding:0;margin:1em 0}
+.findings li{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 15px;margin:9px 0;display:flex;gap:12px;align-items:flex-start;
+}
+.sev{
+  flex:0 0 auto;font-size:.68rem;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-top:2px;
+  background:var(--hi-soft);color:var(--hi);white-space:nowrap;
+}
+.stat-row{display:flex;flex-wrap:wrap;gap:14px;margin:1em 0 1.4em}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px;flex:1 1 120px;text-align:center;
+}
+.stat .n{font-size:1.7rem;font-weight:700;color:var(--accent);display:block}
+.stat .l{font-size:.82rem;color:var(--muted)}
+
+/* Offer */
+.offer{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:26px 24px;margin:18px 0;
+}
+.price{font-size:1.05rem;font-weight:700}
+.price .free{color:var(--good)}
+ul.get{margin:.6em 0 0;padding-left:1.2em}
+ul.get li{margin:.35em 0}
+.fineprint{font-size:.9rem;color:var(--muted);margin-top:1em}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--line);margin-top:3em;padding:30px 0 50px;
+  font-size:.92rem;color:var(--muted);
+}
+.disclosure{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:14px 16px;margin-bottom:18px;
+}
+.contact{
+  background:var(--accent-soft);border:1px dashed #e0b69f;border-radius:10px;
+  padding:16px;text-align:center;font-size:1rem;color:var(--ink);
+}
+
+@media(max-width:560px){
+  body{font-size:17px}
+  h1{font-size:1.7rem}
+  header.hero{padding:38px 0 30px}
+  .lede{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Pre-print rulebook audit</span>
+    <h1>Catch the rulebook ambiguities that cause errata and table-arguments</h1>
+    <p class="lede">A focused ambiguity audit for board game designers — find the gaps, contradictions and undefined edge cases <strong>before your cards go to the printer.</strong></p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#checklist">Read the free checklist</a>
+      <a class="btn btn-ghost" href="#offer">Get your rulebook audited</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ FREE GUIDE / CHECKLIST ============ -->
+  <section id="checklist">
+    <h2>The 5 rulebook failure modes that cause errata — a pre-print checklist</h2>
+    <p>Most published errata, FAQ threads and rules-lawyer arguments don't come from "bad" rules. They come from rules that were perfectly clear <em>in the designer's head</em> and silently ambiguous on the page. After you've read your own rulebook fifty times, your brain auto-completes the gaps — so you stop seeing them.</p>
+    <p>These are the five failure modes that account for the overwhelming majority of post-print rules problems. Read each one, apply the example to your own draft, and run the "check your draft" prompt. It's a free, self-applicable pass you can do today. <strong>Bookmark it and run it before every print.</strong></p>
+
+    <!-- 1 -->
+    <article class="mode">
+      <span class="tag">Failure mode 1</span>
+      <h3>Ambiguity — one sentence, two honest readings</h3>
+      <p>A rule is ambiguous when two reasonable players read the same sentence and walk away with different games. The classic culprits: pronouns with no clear antecedent ("then <em>they</em> draw a card" — who?), "you" that might mean the active player or every player, and ordering words like "before/after/then" attached to the wrong clause.</p>
+      <div class="example"><b>Example:</b> <span class="quote">"When a player plays a Trap, the player to their left discards a card."</span> If two Traps are played at once, does "the player to their left" resolve from each trapper, or once globally? And does "discards" mean they choose, or it's random? Two tables, two different games.</div>
+      <div class="check"><b>Check your draft:</b> Search for every "they / them / their / it / this card / that player." For each one, can a stranger point to exactly one referent without guessing? If not, name the noun explicitly.</div>
+    </article>
+
+    <!-- 2 -->
+    <article class="mode">
+      <span class="tag">Failure mode 2</span>
+      <h3>Undefined edge case — the rule that never says what happens at the boundary</h3>
+      <p>The main path is described in detail; the boundary is silent. What happens at zero, at the maximum, on a tie, when the value is negative, when the cost is exactly equal to what you have? These are the cases playtesters rarely hit and printers can't ask about.</p>
+      <div class="example"><b>Example:</b> "Pay 2 coins to activate." What if you have exactly 2 — does activating leave you at 0, and is 0 legal? What if an effect would take you below 0 — does it stop at 0, or is the action simply illegal? A rulebook that never states the floor produces a forum thread within a week of release.</div>
+      <div class="check"><b>Check your draft:</b> For every number in your game (cost, hand size, track position, life, victory points), write down what happens at <em>0</em>, at the <em>cap</em>, and on a <em>tie</em>. If the rulebook doesn't already answer all three, that's an undefined edge case.</div>
+    </article>
+
+    <!-- 3 -->
+    <article class="mode">
+      <span class="tag">Failure mode 3</span>
+      <h3>Missing-case gap — a whole branch the rules forgot exists</h3>
+      <p>Not a fuzzy boundary, but an entire situation the rules never mention: a player count the rules don't scale to, an empty draw or discard pile, a zero-value card, the last player in turn order, a deck that runs out mid-effect. The rule covers "normally" and assumes "normally" always holds.</p>
+      <div class="example"><b>Example:</b> "Draw cards until your hand is full." What happens when the draw deck empties before your hand is full — reshuffle the discard, stop short, or end the game? And the matching gap: if an effect says "all players reveal a card from hand" but a player has an empty hand, the rule has no branch for them at all.</div>
+      <div class="check"><b>Check your draft:</b> List every component that can run out (deck, supply, tokens, a pile) and every "for each player" effect. For each, ask: what does the rule say when the pile is <em>empty</em>, the value is <em>zero</em>, or the player count is at its <em>minimum or maximum</em>? Silence = a missing-case gap.</div>
+    </article>
+
+    <!-- 4 -->
+    <article class="mode">
+      <span class="tag">Failure mode 4</span>
+      <h3>Contradiction — two rules that can't both be obeyed</h3>
+      <p>One rule grants; another forbids. A keyword is defined one way in the glossary and used another way on a card. A general rule and a specific exception collide and the rulebook never says which wins. Contradictions are especially common between the main rules, the card text, and the "icon reference" page, because they're often written at different times.</p>
+      <div class="example"><b>Example:</b> A core rule says "a defeated enemy is immune to further effects this turn." A card says "deal 3 damage to <em>any</em> enemy, even a defeated one." Both are clear on their own; together, no player can know which one applies. (This exact shape — an immunity rule versus an effect that ignores immunity — is one of the high-severity findings in the demo audit below.)</div>
+      <div class="check"><b>Check your draft:</b> Build a one-page glossary of every keyword (immune, defeated, exhausted, locked, "may," "must"). Then grep your card text and rules for each keyword and confirm every use obeys the single definition. Pay special attention to "always / never / any / immune / cannot" — absolute words are where contradictions hide.</div>
+    </article>
+
+    <!-- 5 -->
+    <article class="mode">
+      <span class="tag">Failure mode 5</span>
+      <h3>Sequencing / timing hole — the order is undefined when it changes the outcome</h3>
+      <p>Two things happen "at the same time," or two triggers fire off the same event, and the result depends on the order — but the rules never fix one. Simultaneous triggers, "start of turn" effects stacking, an effect that both draws and discards, end-of-game scoring that references state being changed by other end-of-game effects.</p>
+      <div class="example"><b>Example:</b> "At the start of your turn, gain 1 coin" and "at the start of your turn, if you have no coins, draw a card." If you start with 0 coins, do you draw (checked first) or not (the gain happened first)? Whenever two effects key off the same moment and the order changes the result, you need a stated tiebreak (active player decides / printed order / specific-beats-general).</div>
+      <div class="check"><b>Check your draft:</b> Find every "at the same time," "simultaneously," "whenever," and every pair of effects triggered by the same event (start of turn, on death, on draw, at end of game). For each pair, ask: does order change the outcome? If yes and the order isn't stated, that's a timing hole.</div>
+    </article>
+
+    <div class="callout">
+      <p><strong>How to actually run this pass:</strong> don't read your rulebook front-to-back (you'll auto-complete the gaps again). Instead go <em>mode by mode</em> with a find/search: one pass hunting pronouns, one pass hunting every number's 0/cap/tie, one pass per pile-that-empties, one pass per keyword, one pass per simultaneous trigger. It's slower, and that's the point — it forces you to read the words that are on the page instead of the rules that are in your head.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ PROOF ============ -->
+  <section id="proof">
+    <h2>Proof: a worked demo audit of Regicide</h2>
+    <p>To show what this looks like in practice rather than in theory, the same checklist was run end-to-end against the published rulebook for <strong>Regicide</strong> (a well-known, widely-played cooperative card game). It surfaced real, citable issues — even in a polished, much-played rulebook.</p>
+    <div class="stat-row">
+      <div class="stat"><span class="n">13</span><span class="l">findings total</span></div>
+      <div class="stat"><span class="n">4</span><span class="l">high-severity</span></div>
+      <div class="stat"><span class="n">5</span><span class="l">failure modes covered</span></div>
+    </div>
+    <p>Two of the high-severity findings, as examples:</p>
+    <ul class="findings">
+      <li><span class="sev">High</span><span><b>Jester / immunity contradiction.</b> An immunity-granting interaction collides with an effect that is written to apply regardless — two rules that can't both be obeyed in the same moment (failure mode 4).</span></li>
+      <li><span class="sev">High</span><span><b>Hearts undefined shortfall.</b> A Hearts-based recovery effect has no stated branch for when the source pile can't fully supply it — an undefined boundary at the "not enough left" case (failure modes 2 &amp; 3).</span></li>
+    </ul>
+    <p>Each finding in the full write-up is severity-rated, quotes the exact rule text, and proposes a one-line fix — the same format a real audit is delivered in.</p>
+    <p><a href="https://github.com/ymonnet/regicide-pre-print-ambiguity-audit" rel="noopener">Read the full Regicide demo audit on GitHub →</a></p>
+  </section>
+
+  <hr>
+
+  <!-- ============ OFFER ============ -->
+  <section id="offer">
+    <h2>Get your own rulebook audited before it prints</h2>
+    <div class="offer">
+      <p class="price"><span class="free">First 3 designers: free.</span> &nbsp;After that, €49 per rulebook.</p>
+      <p>Send your rulebook draft (PDF, doc, or a link) and you get back a written audit that contains:</p>
+      <ul class="get">
+        <li><strong>Severity-rated findings</strong> — each tagged high / medium / low so you know what to fix before print and what can wait for a FAQ.</li>
+        <li><strong>The exact rule quote</strong> for every finding, so there's no hunting for what's being referred to.</li>
+        <li><strong>A one-line suggested fix</strong> for each — concrete wording you can paste in or adapt, not just "this is unclear."</li>
+        <li><strong>3–5 day turnaround</strong> on a typical rulebook.</li>
+      </ul>
+      <p class="fineprint">This is a <strong>best-effort review, not a guarantee.</strong> No audit can promise to find every ambiguity or that your rules are error-free — it's a careful extra pair of eyes running the checklist above against your specific draft, to catch the issues that are easiest to miss when you're too close to your own game.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disclosure">
+      <strong>Honest disclosure:</strong> audits are produced with AI assistance under human direction. Every finding is reviewed by a person before it's sent to you.
+    </div>
+    <div class="contact">
+      <strong>Want the free audit or have a question?</strong><br>
+      Get in touch: [CONTACT]
+    </div>
+    <p style="text-align:center;margin-top:22px;font-size:.85rem;">
+      Board game rulebook ambiguity audit &amp; pre-print errata checklist — helping designers write clear, playtest-ready rules.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
